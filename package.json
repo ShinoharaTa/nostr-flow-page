@@ -1,0 +1,32 @@
+{
+  "name": "nostr-flow-page",
+  "version": "0.1.0",
+  "private": true,
+  "description": "流れの入力(JSON)から、Nostr の投稿をレーンに並べた流れのページ(HTML)を書き出し、Cloudflare Pages に置く",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "page": "tsx src/cli/page.ts",
+    "preview": "tsx src/cli/preview.ts",
+    "site": "tsx src/cli/site.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12",
+    "wrangler": "4.164.0"
+  }
+}
