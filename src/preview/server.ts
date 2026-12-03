@@ -10,14 +10,8 @@ import { createReadStream } from "node:fs";
 import { readdir, stat } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
-import {
-  type IpRule,
-  type IpRuleError,
-  ipAllowed,
-  LOOPBACK_RULES,
-  parseIpRule,
-} from "../pages/ip.js";
 import { SITE_HEADERS } from "../site/site.js";
+import { type IpRule, type IpRuleError, ipAllowed, LOOPBACK_RULES, parseIpRule } from "./ip.js";
 
 export class PreviewError extends Error {}
 
