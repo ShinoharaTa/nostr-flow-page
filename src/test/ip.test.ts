@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { guard } from "../pages/guard.js";
 import {
   IpRuleError,
   ipAllowed,
@@ -7,7 +6,7 @@ import {
   parseIp,
   parseIpRule,
   parseIpRules,
-} from "../pages/ip.js";
+} from "../preview/ip.js";
 
 describe("parseIp", () => {
   it("IPv4 と IPv6 を読む。IPv4 を IPv6 の形で書いたものは IPv4 として読む", () => {
@@ -76,41 +75,5 @@ describe("ipAllowed", () => {
     "example.com",
   ])("書き方の違う許可(%s)は誤りにする", (rule) => {
     expect(() => parseIpRule(rule)).toThrow(IpRuleError);
-  });
-});
-
-describe("guard(Pages の前段の処理)", () => {
-  const request = (ip: string | null) =>
-    new Request("https://example.pages.dev/nostrasia-2026/", {
-      headers: ip === null ? {} : { "CF-Connecting-IP": ip },
-    });
-  const ok = () => Promise.resolve(new Response("流れのページの本文", { status: 200 }));
-
-  it("許可した IP アドレスの端末には、ページを返す", async () => {
-    const response = await guard(request("203.0.113.7"), { ALLOWED_IPS: "203.0.113.7" }, ok);
-    expect(response.status).toBe(200);
-    expect(await response.text()).toBe("流れのページの本文");
-  });
-
-  it("許可していない端末、IP の分からない要求には 403 を返し、ページを出さない", async () => {
-    for (const ip of ["203.0.113.8", null, "unknown"]) {
-      let called = false;
-      const response = await guard(request(ip), { ALLOWED_IPS: "203.0.113.7" }, () => {
-        called = true;
-        return ok();
-      });
-      expect(response.status).toBe(403);
-      expect(called).toBe(false);
-      expect(await response.text()).not.toContain("流れのページの本文");
-      expect(response.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
-    }
-  });
-
-  it("許可の一覧がないとき、書き方が違うときは、誰にも返さない", async () => {
-    expect((await guard(request("203.0.113.7"), {}, ok)).status).toBe(403);
-    expect((await guard(request("203.0.113.7"), { ALLOWED_IPS: " " }, ok)).status).toBe(403);
-    const broken = await guard(request("203.0.113.7"), { ALLOWED_IPS: "203.0.113.7, x" }, ok);
-    expect(broken.status).toBe(403);
-    expect(await broken.text()).toContain("書き方が違う");
   });
 });

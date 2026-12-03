@@ -11,7 +11,7 @@ Cloudflare Pages に置くディレクトリを仕上げる。置いてあるペ
   --dir <path>   仕上げるディレクトリ(既定: data/site)
   --help         この説明を出す
 
-置くとき(許可する IP アドレスは、Pages の秘密の値 ALLOWED_IPS に書いておく):
+置くとき(誰にでも返す。検索エンジンには載せないよう _headers で noindex を付ける):
   npx wrangler pages deploy data/site --project-name nostr-topic-digest --branch main`;
 
 function main(): void {
